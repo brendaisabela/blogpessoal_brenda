@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog da Brenda Isabela</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #fff8fb;
+            color: #4b3440;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           CABEÇALHO
+        ========================= */
+
+        header {
+            width: 100%;
+            background-color: #f3c6d9;
+            padding: 18px 8%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 4px 18px rgba(151, 75, 108, 0.13);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #8f365e;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #6b3d52;
+            font-size: 15px;
+            font-weight: bold;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        nav a::after {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+
+            width: 0;
+            height: 2px;
+
+            background-color: #c7437c;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b62f69;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        /* =========================
+           HERO / INÍCIO
+        ========================= */
+
+        .inicio {
+            min-height: 92vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 60px;
+
+            padding: 70px 9%;
+
+            background:
+                radial-gradient(circle at 85% 15%, #f7d8e5 0%, transparent 25%),
+                linear-gradient(135deg, #fffafc, #fbe7ef);
+        }
+
+        .inicio-texto {
+            width: 50%;
+        }
+
+        .mini-titulo {
+            display: inline-block;
+
+            background-color: #f4d3e0;
+            color: #a93b69;
+
+            padding: 9px 17px;
+
+            border-radius: 30px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+        .inicio h1 {
+            font-size: 60px;
+            line-height: 1.05;
+
+            color: #492c3a;
+
+            margin-bottom: 22px;
+        }
+
+        .inicio h1 span {
+            color: #c83f78;
+        }
+
+        .inicio p {
+            max-width: 570px;
+
+            color: #715462;
+
+            font-size: 18px;
+            line-height: 1.75;
+
+            margin-bottom: 30px;
+        }
+
+        .botao {
+            display: inline-block;
+
+            background-color: #cb467d;
+            color: white;
+
+            padding: 14px 30px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            box-shadow: 0 8px 20px rgba(203, 70, 125, 0.24);
+
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            background-color: #ad3569;
+            transform: translateY(-3px);
+        }
+
+
+        /* FOTO */
+
+        .inicio-foto {
+            width: 43%;
+
+            display: flex;
+            justify-content: center;
+        }
+
+        .inicio-foto img {
+            width: 100%;
+            max-width: 450px;
+
+            height: 590px;
+
+            object-fit: cover;
+            object-position: center top;
+
+            border-radius: 35px;
+
+            border: 8px solid white;
+
+            box-shadow: 0 20px 55px rgba(138, 68, 99, 0.24);
+        }
+
+
+        /* =========================
+           PADRÃO DE SEÇÕES
+        ========================= */
+
+        section {
+            padding: 90px 9%;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .titulo-secao span {
+            color: #bd3e73;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .titulo-secao h2 {
+            margin-top: 8px;
+
+            color: #492c3a;
+
+            font-size: 38px;
+        }
+
+
+        /* =========================
+           SOBRE MIM
+        ========================= */
+
+        .sobre {
+            background-color: #ffffff;
+        }
+
+        .sobre-container {
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 45px;
+
+            align-items: center;
+        }
+
+        .sobre-texto h3 {
+            color: #bd3e73;
+
+            font-size: 27px;
+
+            margin-bottom: 18px;
+        }
+
+        .sobre-texto p {
+            color: #6f5361;
+
+            font-size: 16px;
+            line-height: 1.8;
+
+            margin-bottom: 16px;
+        }
+
+        .sobre-info {
+            background-color: #fff3f7;
+
+            padding: 30px;
+
+            border-radius: 25px;
+
+            border: 1px solid #f0cedc;
+
+            box-shadow: 0 10px 30px rgba(166, 74, 114, 0.10);
+        }
+
+        .info-item {
+            padding: 14px 0;
+
+            border-bottom: 1px solid #efd2df;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item strong {
+            color: #bd3e73;
+        }
+
+
+        /* =========================
+           TRAJETÓRIA
+        ========================= */
+
+        .trajetoria {
+            background-color: #fff5f9;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            background-color: white;
+
+            padding: 28px;
+
+            margin-bottom: 22px;
+
+            border-radius: 22px;
+
+            border-left: 6px solid #cf5a8b;
+
+            box-shadow: 0 10px 28px rgba(162, 70, 108, 0.10);
+        }
+
+        .timeline-item h3 {
+            color: #b93d70;
+
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            color: #705462;
+
+            line-height: 1.75;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .areas {
+            background-color: #ffffff;
+        }
+
+        .cards {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+
+            max-width: 1100px;
+
+            margin: auto;
+        }
+
+        .card {
+            background-color: #fff4f8;
+
+            padding: 30px 25px;
+
+            border-radius: 22px;
+
+            border: 1px solid #f1d1de;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+
+            box-shadow: 0 15px 35px rgba(190, 72, 124, 0.15);
+        }
+
+        .icone {
+            font-size: 38px;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            color: #be3f74;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #735563;
+
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           TABELA
+        ========================= */
+
+        .formacao {
+            background:
+                linear-gradient(135deg, #fff7fa, #f8e0ea);
+        }
+
+        .tabela-container {
+            max-width: 950px;
+
+            margin: auto;
+
+            background-color: white;
+
+            padding: 22px;
+
+            border-radius: 24px;
+
+            box-shadow: 0 12px 35px rgba(168, 70, 111, 0.12);
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #ce5787;
+            color: white;
+
+            text-align: left;
+
+            padding: 17px;
+        }
+
+        td {
+            padding: 17px;
+
+            color: #684c59;
+
+            border-bottom: 1px solid #f0d6e0;
+        }
+
+        tr:hover {
+            background-color: #fff4f8;
+        }
+
+
+        /* =========================
+           FORMULÁRIO
+        ========================= */
+
+        .contato {
+            background-color: white;
+        }
+
+        .formulario {
+            max-width: 680px;
+
+            margin: auto;
+
+            background-color: #fff4f8;
+
+            padding: 40px;
+
+            border-radius: 25px;
+
+            box-shadow: 0 12px 35px rgba(180, 75, 119, 0.12);
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #684557;
+
+            font-weight: bold;
+        }
+
+        .campo input,
+        .campo textarea,
+        .campo select {
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #ebc6d5;
+
+            border-radius: 12px;
+
+            background-color: white;
+
+            outline: none;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+        .campo input:focus,
+        .campo textarea:focus,
+        .campo select:focus {
+            border-color: #ce5787;
+
+            box-shadow: 0 0 0 3px rgba(206, 87, 135, 0.08);
+        }
+
+        .campo textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .botao-form {
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 30px;
+
+            background-color: #cb467d;
+            color: white;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .botao-form:hover {
+            background-color: #aa3266;
+        }
+
+
+        /* =========================
+           RODAPÉ
+        ========================= */
+
+        footer {
+            background-color: #5a3547;
+            color: #f8e3ec;
+
+            text-align: center;
+
+            padding: 30px;
+        }
+
+        footer strong {
+            color: #ffc0d9;
+        }
+
+
+        /* =========================
+           RESPONSIVO
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .inicio {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .inicio-texto,
+            .inicio-foto {
+                width: 100%;
+            }
+
+            .inicio p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .sobre-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .inicio h1 {
+                font-size: 46px;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .inicio {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+
+            .inicio h1 {
+                font-size: 38px;
+            }
+
+            .inicio-foto img {
+                height: 470px;
+            }
+
+            .titulo-secao h2 {
+                font-size: 30px;
+            }
+
+            .formulario {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <div class="logo">
+            Brenda Isabela ♡
+        </div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre mim</a>
+            <a href="#trajetoria">Minha trajetória</a>
+            <a href="#formacao">Formação</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+    </header>
+
+
+
+    <!-- INÍCIO -->
+
+    <section class="inicio" id="inicio">
+
+        <div class="inicio-texto">
+
+            <span class="mini-titulo">
+                ✨ Meu blog pessoal
+            </span>
+
+            <h1>
+                Oi, eu sou
+                <br>
+                <span>Brenda Isabela.</span>
+            </h1>
+
+            <p>
+                Tenho 20 anos, sou de Ortigueira, no Paraná, e este é o meu espaço
+                para compartilhar um pouco da minha trajetória, dos meus estudos,
+                do meu trabalho e da minha descoberta pelo mundo da tecnologia.
+            </p>
+
+            <a href="#sobre" class="botao">
+                Conheça minha história ♡
+            </a>
+
+        </div>
+
+
+        <div class="inicio-foto">
+
+            <img
+                src="foto-brenda.jpg"
+                alt="Foto de Brenda Isabela"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SOBRE MIM -->
+
+    <section class="sobre" id="sobre">
+
+        <div class="titulo-secao">
+
+            <span>Sobre mim</span>
+
+            <h2>
+                Um pouco da minha história
+            </h2>
+
+        </div>
+
+
+        <div class="sobre-container">
+
+            <div class="sobre-texto">
+
+                <h3>
+                    Muito prazer, eu sou a Brenda Isabela ♡
+                </h3>
+
+                <p>
+                    Tenho 20 anos e sou natural de Ortigueira, no Paraná.
+                    Sou uma pessoa que gosta de aprender, desenvolver novas
+                    habilidades e descobrir áreas diferentes.
+                </p>
+
+                <p>
+                    Minha trajetória começou na área da saúde, onde concluí
+                    minha formação como Técnica em Enfermagem. Com o tempo,
+                    minha vida profissional também passou a envolver atividades
+                    administrativas, comunicação, organização e marketing.
+                </p>
+
+                <p>
+                    Atualmente trabalho como Analista de Processos e Marketing
+                    em uma empresa de internet, onde participo de diferentes
+                    projetos e acompanho atividades relacionadas à comunicação,
+                    processos internos, desenvolvimento de materiais e presença digital.
+                </p>
+
+            </div>
+
+
+            <div class="sobre-info">
+
+                <div class="info-item">
+                    <strong>Nome:</strong>
+                    Brenda Isabela
+                </div>
+
+                <div class="info-item">
+                    <strong>Idade:</strong>
+                    20 anos
+                </div>
+
+                <div class="info-item">
+                    <strong>Cidade de origem:</strong>
+                    Ortigueira - Paraná
+                </div>
+
+                <div class="info-item">
+                    <strong>Formação:</strong>
+                    Técnica em Enfermagem
+                </div>
+
+                <div class="info-item">
+                    <strong>Área profissional:</strong>
+                    Processos e Marketing
+                </div>
+
+                <div class="info-item">
+                    <strong>Interesse atual:</strong>
+                    Tecnologia e desenvolvimento web
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TRAJETÓRIA -->
+
+    <section class="trajetoria" id="trajetoria">
+
+        <div class="titulo-secao">
+
+            <span>Minha trajetória</span>
+
+            <h2>
+                Da Enfermagem à tecnologia
+            </h2>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    🩺 Formação em Técnico em Enfermagem
+                </h3>
+
+                <p>
+                    Minha primeira formação profissional foi na área da saúde.
+                    O curso Técnico em Enfermagem contribuiu muito para o
+                    desenvolvimento da minha responsabilidade, organização,
+                    disciplina e cuidado com as pessoas.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    💼 Entrada na área de Processos e Marketing
+                </h3>
+
+                <p>
+                    Minha trajetória profissional começou a seguir novos caminhos
+                    quando passei a trabalhar com processos administrativos e
+                    marketing em uma empresa de internet. Nesse ambiente, comecei
+                    a ter mais contato com comunicação, criação, organização e
+                    diferentes ferramentas digitais.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    🌐 Meu primeiro contato com desenvolvimento web
+                </h3>
+
+                <p>
+                    Minha relação com a programação começou de forma muito prática:
+                    através da criação de um site no WordPress. Durante esse projeto,
+                    comecei a utilizar HTML para personalizar páginas, elementos
+                    e estruturas do site.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    💻 Descobrindo a programação
+                </h3>
+
+                <p>
+                    O que inicialmente era apenas uma necessidade dentro de um
+                    projeto acabou despertando meu interesse pela programação.
+                    A partir disso, comecei a estudar HTML, lógica de programação
+                    e desenvolvimento web, descobrindo uma nova área que passou
+                    a fazer parte dos meus objetivos.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ÁREAS -->
+
+    <section class="areas">
+
+        <div class="titulo-secao">
+
+            <span>O que faz parte da minha vida</span>
+
+            <h2>
+                Minhas principais áreas
+            </h2>
+
+        </div>
+
+
+        <div class="cards">
+
+
+            <div class="card">
+
+                <div class="icone">
+                    🩺
+                </div>
+
+                <h3>
+                    Enfermagem
+                </h3>
+
+                <p>
+                    Minha formação inicial e uma área que contribuiu muito
+                    para minha disciplina, responsabilidade e desenvolvimento profissional.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icone">
+                    📊
+                </div>
+
+                <h3>
+                    Processos
+                </h3>
+
+                <p>
+                    Trabalho com organização, acompanhamento de atividades,
+                    melhorias internas e diferentes demandas administrativas.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icone">
+                    📱
+                </div>
+
+                <h3>
+                    Marketing
+                </h3>
+
+                <p>
+                    Tenho contato com comunicação, redes sociais,
+                    criação de materiais, campanhas e posicionamento digital.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icone">
+                    🌐
+                </div>
+
+                <h3>
+                    WordPress
+                </h3>
+
+                <p>
+                    Foi através da criação de sites no WordPress que comecei
+                    a me aproximar do desenvolvimento web.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icone">
+                    💻
+                </div>
+
+                <h3>
+                    HTML
+                </h3>
+
+                <p>
+                    Comecei usando HTML para personalizar páginas e hoje
+                    continuo aprendendo mais sobre criação de sites.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icone">
+                    ✨
+                </div>
+
+                <h3>
+                    Aprendizado
+                </h3>
+
+                <p>
+                    Gosto de aprender coisas novas e acredito que cada
+                    experiência pode abrir espaço para novos caminhos.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TABELA -->
+
+    <section class="formacao" id="formacao">
+
+        <div class="titulo-secao">
+
+            <span>Resumo</span>
+
+            <h2>
+                Minha trajetória em uma tabela
+            </h2>
+
+        </div>
+
+
+        <div class="tabela-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Área</th>
+                        <th>Experiência</th>
+                        <th>O que desenvolvi</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+                        <td>🩺 Enfermagem</td>
+                        <td>Técnica em Enfermagem</td>
+                        <td>Responsabilidade, organização e cuidado</td>
+                    </tr>
+
+                    <tr>
+                        <td>📊 Processos</td>
+                        <td>Analista de Processos</td>
+                        <td>Organização, planejamento e melhoria de atividades</td>
+                    </tr>
+
+                    <tr>
+                        <td>📱 Marketing</td>
+                        <td>Marketing em empresa de internet</td>
+                        <td>Comunicação, criação e presença digital</td>
+                    </tr>
+
+                    <tr>
+                        <td>🌐 WordPress</td>
+                        <td>Criação e personalização de sites</td>
+                        <td>Estruturação de páginas e experiência digital</td>
+                    </tr>
+
+                    <tr>
+                        <td>💻 HTML</td>
+                        <td>Início no desenvolvimento web</td>
+                        <td>Estrutura de páginas e programação</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTATO -->
+
+    <section class="contato" id="contato">
+
+        <div class="titulo-secao">
+
+            <span>Contato</span>
+
+            <h2>
+                Deixe uma mensagem 💌
+            </h2>
+
+        </div>
+
+
+        <form class="formulario">
+
+
+            <div class="campo">
+
+                <label for="nome">
+                    Nome
+                </label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Digite seu nome"
+                    required
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="email">
+                    E-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="assunto">
+                    Assunto
+                </label>
+
+                <select id="assunto" name="assunto">
+
+                    <option value="">
+                        Escolha uma opção
+                    </option>
+
+                    <option value="tecnologia">
+                        Tecnologia
+                    </option>
+
+                    <option value="marketing">
+                        Marketing
+                    </option>
+
+                    <option value="estudos">
+                        Estudos
+                    </option>
+
+                    <option value="outro">
+                        Outro assunto
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="mensagem">
+                    Mensagem
+                </label>
+
+                <textarea
+                    id="mensagem"
+                    name="mensagem"
+                    placeholder="Escreva sua mensagem..."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="botao-form"
+            >
+                Enviar mensagem ♡
+            </button>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>
+            Blog pessoal desenvolvido por
+            <strong>Brenda Isabela</strong>
+            ♡
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
